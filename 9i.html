@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cart Amazon</title>
+  </head>
+  <body>
+    <button onclick="
+      console.log(`Cart quantity: ${cartQuantity}`);
+      ">
+      Show Quantity
+    </button>
+    <button onclick="
+      cartIncrease(1);
+    ">
+      Add to Cart
+    </button>
+    <button onclick="
+    cartIncrease(2);
+    ">
+      +2
+    </button>
+    <button onclick="
+      cartIncrease(4);
+    ">
+      +4
+    </button>
+    <button onclick="
+      cartIncrease(5);
+    ">
+      +5
+    </button>
+    <button onclick="
+      cartIncrease(3);
+    ">
+      +3
+    </button>
+    <button onclick="
+      removeCart();
+    ">
+      Remove from cart
+    </button>
+    <button onclick="
+      resetCart();
+    ">
+      Reset Cart
+    </button>
+    <p class="cart-quantity-text"></p>
+    <script>
+      let cartQuantity=0;
+      function resetCart(){
+        cartQuantity=0;
+        document.querySelector('.cart-quantity-text').innerHTML= `Cart was reset <br> Cart quantity: ${cartQuantity}`;
+      }
+      function removeCart(){
+        cartQuantity===0 ? alert('The cart is empty nothing to remove from the cart.') : cartQuantity-=1;
+        document.querySelector('.cart-quantity-text').innerHTML= `Cart quantity: ${cartQuantity}`;
+      }
+      function cartIncrease(num){
+        cartQuantity>10 ? alert('The cart is full and dont update the quantity.') : cartQuantity+=num;
+        //cartQuantity++;
+        document.querySelector('.cart-quantity-text').innerHTML= `Cart quantity: ${cartQuantity}`;
+      }
+    </script>
+  </body>
+</html>

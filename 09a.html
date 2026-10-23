@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Head and Tail button</title>
+  </head>
+  <body>
+    <button class="head" onclick="
+      change('Heads');
+    ">
+      Head
+    </button>
+    <button class="tail" onclick="
+      change('Tails');
+    ">
+      Tails
+    </button>
+    <p class="text"></p>
+    <script>
+      function change(cclick){
+        document.querySelector('.text').innerHTML = `You choose ${cclick}`;
+      }
+    </script>
+  </body>
+</html>

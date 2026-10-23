@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title> Submit</title>
+  </head>
+  <body>
+    <input class="text-box-input" type="text" placeholder="Name" onkeydown="
+      hand(event);
+    ">
+    <button class="button"  onclick="
+        display();
+    ">Submit</button>
+    <p class="dis"></p>
+    <script>
+      function hand(event){
+        if(event.key =='Enter'){
+          display();
+        }
+      }
+      function display(){
+        const diss = document.querySelector('.text-box-input');
+        let output = diss.value;
+        document.querySelector('.dis').innerHTML=`My name is :${output}`;
+      }
+    </script>
+  </body>
+</html>

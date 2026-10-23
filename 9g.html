@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Amazon Calculator</title>
+  </head>
+  <body>
+    <input class="input-box" type="text" placeholder="Enter the amount"  onkeydown="
+      calculate(event);
+    ">
+    <button class="cal-button" onclick="
+      display();
+    ">Calculate</button>
+    <p class="count"></p>
+    <script>
+      function calculate(event){
+        if(event.key =='Enter'){
+          display();
+        }
+      }
+      function display(){
+        const textElement = document.querySelector('.input-box');
+        let val = Number(textElement.value)*100;
+        let result = (val + 1000) * 0.01;
+        document.querySelector('.count').innerHTML = result.toFixed(2);
+      }
+    </script>
+  </body>
+</html>

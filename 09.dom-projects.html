@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projects</title>
+  </head>
+  <body>
+
+    <p>Youtube Subscribe Button</p>
+    <button onclick="
+    subscribe();
+    " class="js-subscribe-button">
+    Subscribe
+    </button>
+    <p>Amazon Shipping Calculator</p>
+    <input placeholder="Cost of order" class="js-cost-input"
+    onkeydown="
+      handCostkeydown(event);
+    ">
+    <button onclick="
+      calculateTotal();
+    ">Calculate</button>
+    <p class="js-total-cost"></p>
+
+
+    <script>
+      window.document
+      window.console.log('window');
+      window.alert;
+      //window is a built in function of java script we actually do not need to write this as javascript automatically adds in our code.
+
+      // document object represent the webpage 
+      // the window object represent the browser
+      //String(25); this directly converts a number to string 
+
+      function handCostkeydown(event){
+        if(event.key == 'Enter'){
+        calculateTotal();
+        }
+      }
+      
+      function calculateTotal(){
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+        if(cost < 40){
+          cost +=10;
+        }
+        document.querySelector('.js-total-cost').innerHTML=`$${cost}`;
+      }
+      function subscribe(){
+          const buttonElement = document.querySelector('.js-subscribe-button')
+        if(buttonElement.innerText ==='Subscribe'){
+          buttonElement.innerHTML='Subscribed';
+        }
+
+        //innerHTML will not work if you add some spaces between text so we can also use .innerText instead so this has no issue with the remaining spaces
+
+        else{
+          buttonElement.innerHTML = 'Subscribe';
+        }
+      }
+    </script>
+  </body>
+</html>
