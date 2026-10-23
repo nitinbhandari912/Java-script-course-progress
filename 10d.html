@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ON /OFF button</title>
+    <style>
+      .gaming-button{
+        background-color: black;
+        border: none;
+        padding: 10px 15px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .is-gaming-button{
+        background-color: rgb(240,240,240);
+        color: black;
+        border: 1px solid gray;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="js-gaming-button gaming-button" onclick="
+        clickk();
+      ">
+      Gaming
+    </button>
+    <script>
+      function clickk(){
+        if(document.querySelector('.js-gaming-button').classList.contains('is-gaming-button')){
+          document.querySelector('.js-gaming-button').classList.remove('is-gaming-button');
+        }
+        else{
+          document.querySelector('.js-gaming-button').classList.add('is-gaming-button');
+        }
+      }
+
+    </script>
+  </body>
+</html>

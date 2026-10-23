@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ON /OFF button</title>
+    <style>
+      .gaming-button ,.music-button , .tech-button{
+        background-color: rgb(240,240,240);
+        border: none;
+        padding: 10px 15px;
+        color: black;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .is-gaming-button , .is-music-button , .is-tech-button{
+        background-color: black;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="js-gaming-button gaming-button" onclick="
+        if(check('music' , 'tech')){
+          offButton('music' , 'tech');
+        }
+        toggleButton('gaming');
+      ">
+      Gaming
+    </button>
+    <button class="js-music-button music-button" onclick="
+      if(check('gaming' , 'tech')){
+          offButton('gaming' , 'tech');
+        }
+      toggleButton('music');
+    ">Music</button>
+    <button class="js-tech-button tech-button" onclick="
+      if(check('music' , 'gaming')){
+          offButton('music' , 'gaming');
+        }
+      toggleButton('tech');
+    ">Tech</button>
+    <script>
+      function check(val1 , val2){
+        return document.querySelector(`.js-${val1}-button`).classList.contains(`is-${val1}-button`) || document.querySelector(`.js-${val2}-button`).classList.contains(`is-${val2}-button`);
+      }
+      function offButton(val1 , val2){
+        if(document.querySelector(`.js-${val1}-button`).classList.contains(`is-${val1}-button`)){
+          document.querySelector(`.js-${val1}-button`).classList.remove(`is-${val1}-button`);
+        }
+        if(document.querySelector(`.js-${val2}-button`).classList.contains(`is-${val2}-button`)){
+          document.querySelector(`.js-${val2}-button`).classList.remove(`is-${val2}-button`)
+        }
+      }
+      function toggleButton(val){
+        const button = document.querySelector(`.js-${val}-button`);
+        if(button.classList.contains(`is-${val}-button`)){
+          button.classList.remove(`is-${val}-button`);
+        }
+        else{
+          button.classList.add(`is-${val}-button`);
+        }
+      }
+    </script>
+  </body>
+</html>
