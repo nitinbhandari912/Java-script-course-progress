@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>App</title>
+  </head>
+  <body>
+    <button onclick="
+      added();
+    ">Add to cart</button>
+    <p class="apper-text"></p>
+    <script>
+      let showNotification =false;
+      setInterval(function () {
+        if (showNotification) {
+          document.title = '(2) New messages';
+        } else {
+          document.title = 'App';
+        }
+        showNotification = !showNotification; 
+      }, 1000);
+      function added(){
+        if(!flag){
+          document.querySelector('.apper-text').innerHTML = 'Added';
+          flag=!flag;
+          setTimeout(function(){
+            document.querySelector('.apper-text').innerHTML='';
+          },2000);
+        }else{
+          flag=!flag;
+          clearTimeout();
+        }
+      }
+    </script>
+  </body>
+</html>

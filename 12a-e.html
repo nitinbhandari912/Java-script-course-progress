@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Looding Butotn</title>
+  </head>
+  <body>
+    <button class="button" onclick="
+      clicked();
+    ">Finish</button>
+    <script>
+      let c =false;
+      function clicked(){
+        if(!c){
+          setTimeout(function(){
+          document.querySelector('.button').innerHTML ='Finished';
+          },1000);
+          document.querySelector('.button').innerHTML = 'Loading...';
+          c=!c;
+        }
+        else{
+          document.querySelector('.button').innerHTML = 'Finish';
+          c=!c;
+        }
+      }
+    </script>
+  </body>
+</html>

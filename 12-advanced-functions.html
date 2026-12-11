@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Advanced function</title>
+  </head>
+  <body>
+    <script>
+      /*
+      function greeting(){
+        console.log('hello');
+      }
+      const function1 = function greeting(){
+        console.log('hello2');
+      }
+      const object1 = {
+        num: 2,
+        fun: function greet(){
+          console.log('ehll');
+        }
+      }
+        */
+       setTimeout(function(){
+        console.log('timeout');
+       },3000);//this feature will run these code after a certain period of time which you mention there 
+       console.log('next line');
+       setInterval(function(){
+        console.log('interval');
+       },3000);
+       //this feature will keep running these code in a certain period of time and the period will be given by you
+       console.log('next line 2');
+       [
+        'make dinner',
+        'wash dishes',
+        'watch youtube'
+       ].forEach(function(value,index){
+        if(value == 'wash dishes'){
+          return;//do same as of continue because in this continue is not there 
+        }
+        console.log(index); 
+        console.log(value);
+       });
+       //if you are planning to use break so its better to use a for loop instead of for each . 
+    </script>
+  </body>
+</html>

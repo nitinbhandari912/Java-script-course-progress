@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>App</title>
+  </head>
+  <body>
+    <button onclick="changeMessages(1)">Add</button>
+    <button onclick="changeMessages(-1)">Remove</button>
+    <script>
+      let messages = 2;
+      let intervalId = null;
+      startNotification();
+      function changeMessages(change) {
+        if (messages + change < 0) {
+          return;
+        }
+        messages += change;
+        if (messages === 0) {
+          stopNotification();
+        } else {
+          startNotification();
+        }
+      }
+      function startNotification() {
+        if (intervalId !== null) {
+          return;
+        }
+        intervalId = setInterval(function () {
+          if (document.title === 'App') {
+            document.title = `(${messages}) New messages`;
+          } else {
+            document.title = 'App';
+          }
+        }, 1000);
+      }
+      function stopNotification() {
+        clearInterval(intervalId);
+        intervalId = null;
+        document.title = 'App';
+      }
+    </script>
+  </body>
+</html>
