@@ -4,7 +4,14 @@
     <title>Advanced function</title>
   </head>
   <body>
+    <button onclick="" class="js-button">Click</button>
     <script>
+      const buttonElement = document.querySelector('.js-button');
+      const eventListener = () => {
+        console.log('click');
+      };
+      buttonElement.addEventListener('click', eventListener);
+      buttonElement.removeEventListener('click', eventListener);
       /*
       function greeting(){
         console.log('hello');
@@ -19,9 +26,9 @@
         }
       }
         */
-       setTimeout(function(){
+      setTimeout(function(){
         console.log('timeout');
-       },3000);//this feature will run these code after a certain period of time which you mention there 
+      },3000);//this feature will run these code after a certain period of time which you mention there 
        console.log('next line');
        setInterval(function(){
         console.log('interval');
@@ -32,14 +39,50 @@
         'make dinner',
         'wash dishes',
         'watch youtube'
-       ].forEach(function(value,index){
+       ].forEach((value,index) => {
         if(value == 'wash dishes'){
           return;//do same as of continue because in this continue is not there 
         }
         console.log(index); 
         console.log(value);
        });
-       //if you are planning to use break so its better to use a for loop instead of for each . 
+       //if you are planning to use break so its better to use a for loop instead of for each .
+       const regularFunction = function(param,param2){
+        console.log('hello');
+       }
+       const arrowFunction = (param,param2) => {
+        console.log('hello');
+       };
+       arrowFunction();
+       const oneParam = param => {
+        console.log(param+1);
+       };//so the shortcut in arrowfunction is that if we have only one param we can remove round brackets
+       oneParam(2);
+       const oneLine= () => 2+3;//see this is another shortcut of arroww function.
+       console.log(oneLine());
+       const object2 = {
+        method: () => {
+
+        },
+        method(){
+
+        }
+       }
+
+       [1,-3,5].filter((value,index) => {
+        if(value>=0){
+          return true;
+        }
+        else{
+          return false;
+        }
+       });
+
+       [1,1,3].map((value,index) => {
+        return value*2;
+       });
+       // we can also write this as sortcut
+        [1,1,3].map(value => value*2); 
     </script>
   </body>
 </html>
