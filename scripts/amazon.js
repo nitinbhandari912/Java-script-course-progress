@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';//to ignore naming conflict we can apply as mycart or any other variable name it will use that in this file instead of cart
+import {products} from '../data/products.js';
 let productsHTML = '';
 products.forEach((product) => {
   productsHTML +=
@@ -74,6 +76,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     cart.forEach((item) => {
       cartQuantity += item.quantity;
     });
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity; 
   });
 });
